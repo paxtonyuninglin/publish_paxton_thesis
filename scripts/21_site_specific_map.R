@@ -74,13 +74,19 @@ tl <- ggplot() +
     size = 2.4
   ) +
   
+  annotation_scale(
+    location = "bl",
+    width_hint = 0.4,      
+    height = unit(0.6, "cm"),  
+    text_cex = 1.6) +
+  
   scale_color_gradient(low = "navyblue", high = "plum2") +
   coord_sf(expand = FALSE) +
   theme_void() +
   theme(legend.position = "right")
 
 tiff("figures/tl.tiff",
-     width = 3300, height = 1980, res = 900,
+     width = 4500, height = 2700, res = 900,
      compression = "lzw")
 
 tl
@@ -132,6 +138,12 @@ af <- ggplot() +
     breaks = c(800, 1000, 1200),
     name = "Elevation (m)"
   ) +
+  
+  annotation_scale(
+    location = "bl",
+    width_hint = 0.4,      
+    height = unit(0.6, "cm"),  
+    text_cex = 1.6) +
   
   coord_sf(expand = FALSE) +
   theme_void() +

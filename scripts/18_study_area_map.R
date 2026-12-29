@@ -59,11 +59,19 @@ study_map <- ggplot() +
   scale_shape_manual(values = c("Alex Fraser" = 17,
                                 "Tenquille Lake" = 19)) +
   
-  # Site labels to the left of points 
-  geom_sf_text(data = site_points, 
+  # Alex Fraser: label on the left
+  geom_sf_text(data = af_pt,
                aes(label = Site),
                vjust = 0.36,
-               hjust = 1.15, 
+               hjust = 1.15,
+               size = 7,
+               family = "serif") +
+  
+  # Tenquille Lake: label on the right
+  geom_sf_text(data = tl_pt,
+               aes(label = Site),
+               vjust = 0.36,
+               hjust = -0.15,
                size = 7,
                family = "serif") +
   
