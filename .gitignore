@@ -11,8 +11,8 @@
 .Ruserdata
 
 # Saved figures
-figures/*
-!figures/.gitkeep
+#figures/*
+#!figures/.gitkeep
 
 # Processed data
 data_processed/*

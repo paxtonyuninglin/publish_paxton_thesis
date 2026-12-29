@@ -1,5 +1,6 @@
 #######################################################################
 ###                       Map of study area                         ###
+###                         Tenquille Lake                          ###
 #######################################################################
 
 #### Load necessary packages
@@ -23,7 +24,7 @@ cams_sf <- cams %>%
            crs = 4326)   # WGS84
 
 # One point per study site (centroid of all cameras in that site)
-w <- cams_sf %>%
+site_points <- cams_sf %>%
   group_by(Site) %>%
   summarise(geometry = st_centroid(st_union(geometry)))
 
@@ -63,21 +64,24 @@ study_map <- ggplot() +
                aes(label = Site),
                vjust = 0.36,
                hjust = 1.15, 
-               size = 7 ) +
+               size = 7,
+               family = "serif") +
   
   annotation_scale(
     location = "bl",
     width_hint = 0.4,      
     height = unit(0.6, "cm"),  
-    text_cex = 1.6          
-  ) +
+    text_cex = 1.6,
+    text_family = "serif") +
+  
   theme(panel.grid.major = element_line(colour = gray(0.5), linetype = "dashed", 
                                         size = 0.5), panel.background = element_rect(fill = "white"), 
         axis.text.x = element_text(size = 17),
         axis.text.y = element_text(size = 17),
         panel.border = element_rect(fill = NA),
         legend.position = "none",
-        plot.margin = unit(c(0,5,0,0), "mm"))
+        plot.margin = unit(c(0,5,0,0), "mm"),
+        text = element_text(family = "serif"))
 
 study_map
 
@@ -89,7 +93,7 @@ study_map_globe <- study_map +
 
 study_map_globe
 
-tiff("PUBLISH!!!/figures/study_map_globe.tiff",
+tiff("figures/study_map_globe.tiff",
      width = 2500, height = 2500, res = 300,
      compression = "lzw")
 
