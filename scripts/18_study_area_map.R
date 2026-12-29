@@ -71,8 +71,7 @@ study_map <- ggplot() +
     location = "bl",
     width_hint = 0.4,      
     height = unit(0.6, "cm"),  
-    text_cex = 1.6,
-    text_family = "serif") +
+    text_cex = 1.6) +
   
   theme(panel.grid.major = element_line(colour = gray(0.5), linetype = "dashed", 
                                         size = 0.5), panel.background = element_rect(fill = "white"), 
@@ -80,8 +79,7 @@ study_map <- ggplot() +
         axis.text.y = element_text(size = 17),
         panel.border = element_rect(fill = NA),
         legend.position = "none",
-        plot.margin = unit(c(0,5,0,0), "mm"),
-        text = element_text(family = "serif"))
+        plot.margin = unit(c(0,5,0,0), "mm"))
 
 study_map
 
